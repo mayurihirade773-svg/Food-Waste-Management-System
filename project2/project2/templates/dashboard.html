@@ -1,0 +1,255 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+
+  <!-- Bootstrap and Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}"/>
+  <link rel="stylesheet" href="{% static 'styles.css' %}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+    }
+    
+    h1 {
+      color: #333;
+    }
+    
+    
+    
+    .dashboard-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    table th {
+      background-color: #28a745;
+      color: white;
+    }
+    
+    table tbody tr:hover {
+      background-color: #e6ffe6;
+      transition: 0.3s ease-in-out;
+    }
+    
+    .footer {
+      background: #343a40;
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+    
+    .footer-col h4 {
+      margin-bottom: 20px;
+    }
+    
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-col ul li a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    
+    .footer-col ul li a:hover {
+      color: white;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+    }
+    
+    .footer-bottom a {
+      color: #28a745;
+      text-decoration: none;
+    }
+    
+    /* 🌈 Gradient Stat Cards */
+    .stat-card {
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+    
+    .stat-card:hover {
+      transform: scale(1.05);
+    }
+    
+    .card-1 {
+      background: linear-gradient(135deg, #1e3c72, #2a5298); /* Blue */
+    }
+    
+    .card-2 {
+      background: linear-gradient(135deg, #11998e, #38ef7d); /* Green */
+    }
+    
+    .card-3 {
+      background: linear-gradient(135deg, #f7971e, #ffd200); /* Orange */
+    }
+    
+    .stat-card .display-6 {
+      font-weight: 600;
+      font-size: 2.2rem;
+    }
+    
+    
+      body {
+        background-image: url("{% static 'images/background-image.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', sans-serif;
+      }
+  
+  </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+<div class="navbar">
+  <div><h1 class="animated-text">WasteNot - <span class="emoji">🥗</span> Food Waste Management</h1></div>
+  <div class="nav-links">
+    <a href="{% url "home" %}">Home</a> 
+    <a href="{% url "donate" %}">Donate</a>
+    <a href="{% url "dashboard" %}">Dashboard</a>
+    <a href="{% url "contact" %}">Contact</a> 
+  </div>
+</div>
+</nav>
+
+<!-- ✅ Content -->
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Food Donations Dashboard</h1>
+
+  <div class="row text-white">
+  <div class="col-md-4 mb-3">
+    <div class="stat-card card-1">
+      <h5>Total Donations</h5>
+      <p class="display-6">{{ total_donations }}</p>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="stat-card card-2">
+      <h5>Total Quantity (kg)</h5>
+      <p class="display-6">{{ total_quantity }}</p>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="stat-card card-3">
+      <h5>Unique Donors</h5>
+      <p class="display-6">{{ total_donors }}</p>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Donation Table -->
+  <div class="dashboard-card mt-4">
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped table-hover">
+        <thead class="text-center">
+          <tr>
+            <th>Donor Name</th>
+            <th>Food Type</th>
+            <th>Quantity (kg)</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for donation in donations %}
+          <tr>
+            <td>{{ donation.donor_name }}</td>
+            <td>{{ donation.food_type }}</td>
+            <td>{{ donation.quantity }}</td>
+            <td>{{ donation.contact }}</td>
+            <td>{{ donation.address }}</td>
+            <td>{{ donation.donated_on }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center">No donations available.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Footer -->
+<footer class="footer mt-5">
+  <div class="footer-container container">
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Our Services</a></li>
+        <li><a href="#">Terms of service</a></li>
+        <li><a href="#">Privacy policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#">Food Collection</a></li>
+        <li><a href="#">Donor Management</a></li>
+        <li><a href="#">Waste Analytics</a></li>
+        <li><a href="#">NGO Coordination</a></li>
+        <li><a href="#">Redistribution</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">How to Donate</a></li>
+        <li><a href="#">Volunteer Programs</a></li>
+        <li><a href="#">NGO Directory</a></li>
+        <li><a href="#">Food Safety Guidelines</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom mt-4">
+    <p>© Copyright <strong>FoodSaver</strong>. All Rights Reserved</p>
+    <p>Designed by <a href="#">Mayuri Hirade</a></p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>

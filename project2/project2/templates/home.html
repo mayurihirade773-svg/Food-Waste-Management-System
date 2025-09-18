@@ -1,0 +1,351 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home</title>
+  <link rel="stylesheet"  href="{% static 'styles.css' %}"/>
+  
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <head>
+    <style>
+      body {
+        background-image: url("{% static 'images/background-image.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', sans-serif;
+      }
+      .content-box {
+        background-color: rgba(255, 255, 255, 0.5); /* Light transparent background */
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      
+    </style>
+  </head>
+  
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div><h1 class="animated-text">WasteNot - <span class="emoji">🥗</span> Food Waste Management</h1></div>
+    <div class="nav-links">
+      <a href="{% url "home" %}">Home</a> 
+      <a href="{% url "donate" %}">Donate</a>
+      <a href="{% url "dashboard" %}">Dashboard</a>
+      <a href="{% url "contact" %}">Contact</a> 
+    </div>
+  </div>
+
+
+  <div class="container">
+    <!-- Headline -->
+    
+    <!-- Container with transparent background -->
+<div class="container" style="background-color: transparent; padding: 40px;">
+
+
+   <!-- ❤️ Slogan & Info Section with Fade-In -->
+   <section class="fade-in" style="padding: 40px; background-color: #fdfdfd; text-align: center;">
+    <h2 style="font-size: 28px; margin-bottom: 10px;">"Don't Waste, Just Donate!"</h2>
+    <p style="max-width: 750px; margin: 0 auto 20px; font-size: 16px;">
+      Your small contribution can make a big difference. Together, we can reduce food waste and feed the needy. Join us in spreading love and kindness through food.
+    </p>
+  </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px;">
+      <img src="{% static 'images/donate1.jpeg' %}" alt="Donating Food 1" style="width: 250px; border-radius: 10px;"/>
+      <img src="{% static 'images/donate2.jpeg' %}" alt="Donating Food 2" style="width: 250px; border-radius: 10px;"/>
+    </div>
+  </section>
+  
+    <!-- About Section -->
+    <section class="content-box" id="about" style="display: flex; align-items: center; gap: 30px;">
+        <img src="{% static 'images/reduce-waste.jpeg' %}" alt="Reduce Waste" style="width: 200px; border-radius: 12px;">
+        <div>
+          <h2>About Our Project</h2>
+          <p>
+            This system helps users log, track, and reduce food waste efficiently. Whether you're an individual or organization, it promotes sustainable habits and connects you with donation services.
+          </p>
+        </div>
+      </section>
+
+     <!-- Gallery Section -->
+    <section id="gallery" class="gallery section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Gallery</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+    
+
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "centeredSlides": true,
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": {
+                  "slidesPerView": 1,
+                  "spaceBetween": 0
+                },
+                "768": {
+                  "slidesPerView": 3,
+                  "spaceBetween": 20
+                },
+                "1200": {
+                  "slidesPerView": 5,
+                  "spaceBetween": 20
+                }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper align-items-center">
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio1.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio1.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio2.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio2.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio3.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio3.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio4.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio4.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio5.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio5.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio6.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio6.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio7.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio7.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a class="glightbox" data-gallery="images-gallery" href="{% static 'images/mansorny-portfolio8.jpeg' %}">
+                <img src="{% static 'images/mansorny-portfolio8.jpeg' %}" class="img-fluid" alt="">
+              </a>
+            </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section>
+    
+
+   
+   
+    {% comment %} <section class="content-box" style="text-align: center;">
+      <h2>Gallery</h2>
+      <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <img src="{% static 'images/mansorny-portfolio1.jpeg' %}" alt="Food1" style="width: 250px; border-radius: 12px; transition: transform 0.3s ease;">
+        <img src="{% static 'images/mansorny-portfolio2.jpeg' %}" alt="Food2" style="width: 250px; border-radius: 12px; transition: transform 0.3s ease;">
+        <img src="{% static 'images/mansorny-portfolio3jpeg.jpeg' %}" alt="Food3" style="width: 250px; border-radius: 12px; transition: transform 0.3s ease;">
+        <img src="{% static 'images/mansorny-portfolio4.jpeg' %}" alt="Food4" style="width: 250px; border-radius: 12px; transition: transform 0.3s ease;">
+      </div>
+    </section> {% endcomment %}
+    
+ 
+  
+    <h2 style="text-align:center; margin-bottom: 40px;">Our Mission - Food Waste Management</h2>
+
+    <div class="grid-container">
+      <div class="mission-block">
+        <img src="https://cdn-icons-png.flaticon.com/512/184/184514.png" alt="Reduce Waste">
+        <h3>Reduce Food Waste</h3>
+        <p>Our goal is to minimize food wastage through smart tracking, redistribution, and education initiatives.</p>
+      </div>
+    
+      <div class="mission-block">
+        <img src="https://cdn-icons-png.flaticon.com/512/892/892458.png" alt="Redistribute">
+        <h3>Redistribute to the Needy</h3>
+        <p>We connect surplus food from sources to NGOs and shelters, ensuring no good food goes to waste.</p>
+      </div>
+    
+      <div class="mission-block">
+        <img src="https://cdn-icons-png.flaticon.com/512/1973/1973864.png" alt="Sustainable Practices">
+        <h3>Promote Sustainable Practices</h3>
+        <p>Encouraging responsible consumption and eco-friendly disposal of food waste in communities.</p>
+      </div>
+    
+      <div class="mission-block">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828479.png" alt="Awareness Campaigns">
+        <h3>Awareness Campaigns</h3>
+        <p>Educating the public on the importance of food waste reduction through workshops and media.</p>
+      </div>
+    
+      <div class="mission-block">
+        <img src="https://cdn-icons-png.flaticon.com/512/9020/9020203.png" alt="Collaboration">
+        <h3>Community Collaboration</h3>
+        <p>Partnering with restaurants, supermarkets, and volunteers to build a strong waste management network.</p>
+      </div>
+    
+      <div class="mission-block">
+        <img src="https://cdn-icons-png.flaticon.com/512/3879/3879612.png" alt="Track & Monitor">
+        <h3>Track & Monitor Progress</h3>
+        <p>Utilizing digital tools to track, analyze and improve our food waste management system.</p>
+      </div>
+    </div>
+    
+
+  
+  
+   <div>
+   </div>
+  <!-- Beautiful Modern Footer Start -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Our Services</a></li>
+          <li><a href="#">Terms of service</a></li>
+          <li><a href="#">Privacy policy</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#">Food Collection</a></li>
+          <li><a href="#">Donor Management</a></li>
+          <li><a href="#">Waste Analytics</a></li>
+          <li><a href="#">NGO Coordination</a></li>
+          <li><a href="#">Redistribution</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">How to Donate</a></li>
+          <li><a href="#">Volunteer Programs</a></li>
+          <li><a href="#">NGO Directory</a></li>
+          <li><a href="#">Food Safety Guidelines</a></li>
+        </ul>
+      </div>
+    </div>
+  
+    <div class="footer-bottom">
+      <p>© Copyright <strong>FoodSaver</strong>. All Rights Reserved</p>
+      <p>Designed by <a href="#">Mayuri Hirade</a></p>
+    </div>
+  </footer>
+<!-- Footer End -->
+
+  
+  <script src="script.js"></script>
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+  
+ <!-- Vendor JS Files -->
+ <script src={% static "assets/vendor/bootstrap/js/bootstrap.bundle.min.js"%}></script>
+ <script src={% static "assets/vendor/php-email-form/validate.js"%}></script>
+ <script src={% static "assets/vendor/aos/aos.js"%}></script>
+ <script src={% static "assets/vendor/glightbox/js/glightbox.min.js"%}></script>
+ <script src={% static "assets/vendor/purecounter/purecounter_vanilla.js"%}></script>
+ <script src={% static "assets/vendor/swiper/swiper-bundle.min.js" %}></script>
+
+ <!-- Main JS File -->
+ <script src={% static "assets/js/main.js" %}></script>
+ <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.swiper', {
+    loop: true,
+    speed: 600,
+    autoplay: {
+      delay: 5000
+    },
+    slidesPerView: 'auto',
+    centeredSlides: true,
+    pagination: {
+      el: '.swiper-pagination',
+      type: 'bullets',
+      clickable: true
+    },
+    breakpoints: {
+      320: {
+        slidesPerView: 1,
+        spaceBetween: 0
+      },
+      768: {
+        slidesPerView: 3,
+        spaceBetween: 20
+      },
+      1200: {
+        slidesPerView: 5,
+        spaceBetween: 20
+      }
+    }
+  });
+</script>
+    <!-- Vendor JS Files -->
+    <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+    <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  
+  </body>
+</html>
+
+</body>
+</html> 
